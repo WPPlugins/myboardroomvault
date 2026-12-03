@@ -1,0 +1,307 @@
+/* MyBoardroomVault portal. Builds on the library tokens in front.css. */
+
+.mydl-library.mydl-portal {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	overflow: visible;
+	margin: 1.5em 0;
+}
+
+/* ---------- Full-screen page ---------- */
+html body.mydl-app-body { margin: 0; padding: 0; background: #F3F5F8; min-height: 100vh; }
+body.mydl-app-body .mydl-library.mydl-portal-app {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	margin: 0;
+	border-radius: 0;
+	background: #F3F5F8;
+	font-size: 16px;
+}
+body.admin-bar.mydl-app-body .mydl-library.mydl-portal-app { min-height: calc(100vh - 32px); }
+.mydl-portal-app .mydl-a-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.mydl-portal-app .mydl-a-main { flex: 1 0 auto; padding: 32px 0 64px; }
+
+/* ---------- Top bar ---------- */
+.mydl-portal .mydl-a-bar { background: var(--mydl-head-bg); color: var(--mydl-head-ink); }
+.mydl-portal-embed .mydl-a-bar { border-radius: var(--mydl-radius) var(--mydl-radius) 0 0; }
+.mydl-portal-embed .mydl-a-wrap { padding: 0 24px; }
+.mydl-portal .mydl-a-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+.mydl-portal .mydl-a-brand { display: inline-flex; align-items: center; gap: 14px; min-width: 0; color: var(--mydl-head-ink); }
+.mydl-portal .mydl-a-mark {
+	display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+	width: 40px; height: 40px; border-radius: 10px;
+	background: var(--mydl-accent); color: var(--mydl-on-accent-ink);
+	font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+}
+.mydl-portal .mydl-a-mark-img { width: auto; min-width: 40px; max-width: 176px; padding: 5px 9px; background: #FFFFFF; }
+.mydl-portal .mydl-a-mark-img img { display: block; width: auto; height: 30px; max-width: 158px; object-fit: contain; }
+.mydl-portal .mydl-a-name { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mydl-portal .mydl-a-side { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.mydl-portal a.mydl-a-signin {
+	display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 8px;
+	background: #FFFFFF; color: var(--mydl-navy); font-size: 15px; font-weight: 600;
+}
+.mydl-portal a.mydl-a-signin:hover { background: #E8EEF5; }
+
+/* Account menu */
+.mydl-portal .mydl-a-menu { position: relative; }
+.mydl-portal .mydl-a-menu > summary {
+	display: inline-flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; border-radius: 99px;
+	color: var(--mydl-head-ink); font-size: 15px; font-weight: 600; cursor: pointer; list-style: none;
+}
+.mydl-portal .mydl-a-menu > summary::-webkit-details-marker { display: none; }
+.mydl-portal .mydl-a-menu > summary:hover, .mydl-portal .mydl-a-menu[open] > summary { background: rgba(255, 255, 255, 0.12); }
+.mydl-portal .mydl-a-avatar { width: 32px; height: 32px; border-radius: 50%; display: block; }
+.mydl-portal .mydl-a-pop {
+	position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: 260px; padding: 6px;
+	background: #FFFFFF; border: 1px solid var(--mydl-line); border-radius: 12px;
+	box-shadow: 0 12px 32px rgba(16, 32, 51, 0.18);
+}
+.mydl-portal .mydl-a-pop-head { margin: 0 0 4px !important; padding: 10px 12px 12px !important; border-bottom: 1px solid var(--mydl-line-soft); }
+.mydl-portal .mydl-a-pop-name { display: block; color: var(--mydl-ink); font-weight: 600; font-size: 15px; }
+.mydl-portal .mydl-a-pop-mail { display: block; color: var(--mydl-muted); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
+.mydl-portal .mydl-a-pop a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--mydl-text); font-size: 15px; }
+.mydl-portal .mydl-a-pop a:hover, .mydl-portal .mydl-a-pop a[aria-current] { background: var(--mydl-surface); color: var(--mydl-ink); }
+.mydl-portal .mydl-a-pop a.mydl-a-out { margin-top: 4px; border-top: 1px solid var(--mydl-line-soft); border-radius: 0 0 8px 8px; }
+
+/* ---------- Tabs ---------- */
+.mydl-portal .mydl-a-tabs { background: var(--mydl-panel); border-bottom: 1px solid var(--mydl-line); }
+.mydl-portal-embed .mydl-a-tabs { border: 1px solid var(--mydl-line); border-top: 0; border-radius: 0 0 var(--mydl-radius) var(--mydl-radius); }
+.mydl-portal .mydl-a-tabs-in { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.mydl-portal-app .mydl-a-tabs-in { padding: 0 16px; }
+.mydl-portal .mydl-a-tabs a {
+	display: inline-flex; align-items: center; gap: 8px; padding: 15px 12px 13px;
+	border-bottom: 3px solid transparent; color: var(--mydl-text); font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.mydl-portal .mydl-a-tabs a:hover { color: var(--mydl-ink); }
+.mydl-portal .mydl-a-tabs a.is-active { color: var(--mydl-ink); border-bottom-color: var(--mydl-accent); }
+.mydl-portal .mydl-p-badge { min-width: 20px; padding: 1px 7px; border-radius: 99px; background: var(--mydl-accent); color: var(--mydl-on-accent-ink); font-size: 12px; line-height: 18px; text-align: center; }
+
+.mydl-portal .mydl-p-body { padding: 24px 0 0; }
+.mydl-portal-app .mydl-p-body { padding-top: 0; }
+.mydl-portal .mydl-p-body > .mydl-library { margin-top: 0; }
+.mydl-portal-app .mydl-p-alert:first-child { margin-top: 0; }
+.mydl-portal-app .mydl-p-alert { margin: 0 0 20px; }
+
+/* Visitors who aren't signed in */
+.mydl-portal .mydl-a-guest {
+	display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+	margin: 0 0 24px; padding: 16px 20px; background: var(--mydl-panel);
+	border: 1px solid var(--mydl-line); border-radius: var(--mydl-radius);
+}
+.mydl-portal-embed .mydl-a-guest { margin-top: 20px; }
+.mydl-portal .mydl-a-guest p { margin: 0; color: var(--mydl-text); font-size: 15px; max-width: 68ch; }
+.mydl-portal .mydl-p-moved { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0; padding: 20px 22px; font-size: 16px; color: var(--mydl-ink); }
+
+/* Footer */
+.mydl-portal .mydl-a-foot { border-top: 1px solid var(--mydl-line); background: var(--mydl-panel); }
+.mydl-portal .mydl-a-foot-in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; color: var(--mydl-muted); font-size: 14px; }
+.mydl-portal .mydl-a-foot a { color: var(--mydl-text); font-weight: 600; }
+.mydl-portal .mydl-a-foot a:hover { color: var(--mydl-accent); }
+
+/* ---------- Alerts ---------- */
+.mydl-portal .mydl-p-alert { margin: 16px 0 0; padding: 12px 16px; border-radius: 8px; font-size: 15px; line-height: 1.45; }
+.mydl-portal .mydl-p-alert-ok { background: #ECFDF3; border: 1px solid #ABEFC6; color: #054F31; }
+.mydl-portal .mydl-p-alert-error { background: #FEF3F2; border: 1px solid #FECDCA; color: #7A271A; }
+
+/* ---------- Headings, panels, toolbars ---------- */
+.mydl-portal .mydl-p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 18px; flex-wrap: wrap; }
+.mydl-portal .mydl-p-title { margin: 0; color: var(--mydl-ink); font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.mydl-portal .mydl-p-title .mydl-p-pill { vertical-align: middle; margin-left: 6px; }
+.mydl-portal .mydl-p-lead { margin: 6px 0 0; color: var(--mydl-muted); font-size: 15px; max-width: 70ch; }
+.mydl-portal .mydl-p-actions, .mydl-portal .mydl-p-toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.mydl-portal .mydl-p-toolbar { margin: 0 0 16px; }
+.mydl-portal .mydl-p-h3 { margin: 26px 0 10px; color: var(--mydl-ink); font-size: 17px; font-weight: 600; }
+.mydl-portal .mydl-p-panel { margin: 0 0 20px; padding: 20px 22px; background: var(--mydl-panel); border: 1px solid var(--mydl-line); border-radius: var(--mydl-radius); }
+.mydl-portal .mydl-p-panel > .mydl-p-h3:first-child { margin-top: 0; }
+.mydl-portal section.mydl-p-panel { margin-top: 20px; }
+.mydl-portal .mydl-p-empty { margin: 0; padding: 18px 0; color: var(--mydl-muted); font-size: 15px; }
+.mydl-portal .mydl-p-strong { display: block; color: var(--mydl-ink); font-weight: 600; }
+.mydl-portal a.mydl-p-strong:hover { color: var(--mydl-accent); text-decoration: underline !important; text-underline-offset: 3px; }
+.mydl-portal .mydl-p-muted { display: block; color: var(--mydl-muted); font-size: 13.5px; }
+.mydl-portal .mydl-p-muted-cell { color: var(--mydl-muted); font-size: 14px; }
+
+/* ---------- Buttons ---------- */
+.mydl-library.mydl-portal a.mydl-button.mydl-button-ghost, .mydl-library.mydl-portal button.mydl-button.mydl-button-ghost { background: var(--mydl-panel); border: 1px solid var(--mydl-field); color: var(--mydl-ink); }
+.mydl-style-branded.mydl-portal a.mydl-button.mydl-button-ghost, .mydl-style-branded.mydl-portal button.mydl-button.mydl-button-ghost { background: #FFFFFF; color: var(--mydl-navy); }
+.mydl-library.mydl-portal .mydl-button.mydl-button-ghost:hover { border-color: var(--mydl-ink); filter: none; }
+.mydl-library.mydl-portal .mydl-button.mydl-button-sm { height: 34px; padding: 0 12px; font-size: 13.5px; }
+.mydl-library.mydl-portal button.mydl-button.mydl-button-danger { background: #B42318; color: #FFFFFF; }
+.mydl-library.mydl-portal .mydl-button.mydl-p-wide { width: 100%; justify-content: center; height: 46px; font-size: 15px; }
+.mydl-portal .mydl-p-link { padding: 0; border: 0; background: none; color: var(--mydl-accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.mydl-portal .mydl-p-link:hover { text-decoration: underline; }
+.mydl-portal .mydl-p-link-danger { color: #B42318; }
+
+/* ---------- Pills and chips ---------- */
+.mydl-portal .mydl-p-pill { display: inline-block; padding: 2px 10px; border-radius: 99px; background: var(--mydl-surface); color: var(--mydl-muted); font-size: 12.5px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.mydl-portal .mydl-p-pill.is-live { background: #ECFDF3; color: #067647; }
+.mydl-portal .mydl-p-pill.is-draft { background: #FEF6E7; color: #93370D; }
+.mydl-portal .mydl-p-pill.is-bad { background: #FEF3F2; color: #B42318; }
+.mydl-portal .mydl-p-chip { display: inline-block; margin: 0 6px 0 0; padding: 2px 9px; border: 1px dashed var(--mydl-field); border-radius: 6px; color: var(--mydl-muted); font-size: 12.5px; }
+.mydl-portal .mydl-p-chip.is-done { border-style: solid; border-color: #ABEFC6; background: #ECFDF3; color: #067647; }
+
+/* ---------- Tables ---------- */
+.mydl-portal .mydl-p-table { width: 100%; border-collapse: collapse; background: var(--mydl-panel); border: 1px solid var(--mydl-line); border-radius: var(--mydl-radius); }
+.mydl-portal .mydl-p-panel .mydl-p-table { border: 0; }
+.mydl-portal .mydl-p-table th { padding: 11px 16px; border-bottom: 1px solid var(--mydl-line); color: var(--mydl-muted); font-size: 13px; font-weight: 600; text-align: left; }
+.mydl-portal .mydl-p-table td { padding: 14px 16px; border-bottom: 1px solid var(--mydl-line-soft); vertical-align: middle; }
+.mydl-portal .mydl-p-table tr:last-child td { border-bottom: 0; }
+.mydl-portal .mydl-p-right { text-align: right; white-space: nowrap; }
+.mydl-portal .mydl-p-doc { display: flex; align-items: center; gap: 12px; }
+.mydl-portal .mydl-p-doc .mydl-file-icon { flex: none; }
+
+.mydl-portal .mydl-p-filters { display: flex; gap: 6px; margin: 0 0 14px; }
+
+/* Members */
+.mydl-portal .mydl-p-searchbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+.mydl-portal .mydl-p-searchbar input[type="search"] { flex: 1 1 260px; min-height: 42px; padding: 8px 12px; border: 1px solid var(--mydl-field); border-radius: 8px; background: var(--mydl-panel); font-size: 15px; color: var(--mydl-ink); }
+.mydl-portal .mydl-p-searchbar input[type="search"], .mydl-portal .mydl-p-searchbar select { width: auto; }
+.mydl-portal .mydl-p-searchbar select { flex: 0 0 auto; min-height: 42px; padding: 8px 10px; border: 1px solid var(--mydl-field); border-radius: 8px; background: var(--mydl-panel); font-size: 15px; color: var(--mydl-ink); }
+.mydl-portal .mydl-p-rolepick .mydl-p-choice { margin-bottom: 8px; padding: 12px 14px; }
+.mydl-portal .mydl-p-side-block + .mydl-p-side-block { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--mydl-line-soft); }
+.mydl-portal .mydl-p-side-block > .mydl-p-h3:first-child { margin-top: 0; }
+.mydl-portal .mydl-p-side-block .mydl-p-danger summary { color: #B42318; font-weight: 600; font-size: 15px; cursor: pointer; }
+.mydl-portal .mydl-p-side-block .mydl-p-danger p { font-size: 14px; color: var(--mydl-text); margin: 10px 0 0; }
+.mydl-portal .mydl-p-filters a { padding: 6px 12px; border-radius: 99px; color: var(--mydl-text); font-size: 14px; font-weight: 600; }
+.mydl-portal .mydl-p-filters a.is-active { background: var(--mydl-ink); color: var(--mydl-panel); }
+.mydl-style-branded.mydl-portal .mydl-p-filters a.is-active { background: var(--mydl-navy); color: #FFFFFF; }
+
+/* ---------- Forms ---------- */
+.mydl-portal .mydl-p-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.mydl-portal .mydl-p-main { min-width: 0; }
+.mydl-portal .mydl-p-side { position: sticky; top: 24px; padding: 18px; background: var(--mydl-panel); border: 1px solid var(--mydl-line); border-radius: var(--mydl-radius); }
+.mydl-portal .mydl-p-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; }
+.mydl-portal .mydl-p-field { margin: 0 0 16px; }
+.mydl-portal .mydl-p-field label, .mydl-portal .mydl-p-choices legend { display: block; margin: 0 0 6px; padding: 0; color: var(--mydl-ink); font-size: 14px; font-weight: 600; }
+.mydl-portal .mydl-p-field .mydl-p-muted { margin-top: 5px; }
+.mydl-portal .mydl-p-req { color: #B42318; }
+.mydl-portal input[type="text"], .mydl-portal input[type="email"], .mydl-portal input[type="password"], .mydl-portal input[type="tel"], .mydl-portal input[type="date"], .mydl-portal input[type="time"], .mydl-portal select, .mydl-portal textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	margin: 0;
+	padding: 9px 12px;
+	border: 1px solid var(--mydl-field);
+	border-radius: 8px;
+	background: var(--mydl-panel);
+	color: var(--mydl-ink);
+	font: inherit;
+	font-size: 15px;
+	line-height: 1.4;
+	box-shadow: none;
+}
+.mydl-style-branded.mydl-portal input, .mydl-style-branded.mydl-portal select, .mydl-style-branded.mydl-portal textarea { background-color: #FFFFFF; }
+.mydl-portal textarea { min-height: 88px; resize: vertical; }
+.mydl-portal input:focus, .mydl-portal select:focus, .mydl-portal textarea:focus { outline: 2px solid var(--mydl-accent); outline-offset: 1px; border-color: var(--mydl-accent); }
+.mydl-portal input[type="checkbox"], .mydl-portal input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--mydl-accent); flex: none; }
+.mydl-portal .mydl-p-choices { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.mydl-portal .mydl-p-choice { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 6px; padding: 10px 12px; border: 1px solid var(--mydl-line); border-radius: 8px; cursor: pointer; }
+.mydl-portal .mydl-p-choice:has(input:checked) { border-color: var(--mydl-accent); box-shadow: inset 0 0 0 1px var(--mydl-accent); }
+.mydl-portal .mydl-p-choice input { margin-top: 2px; }
+.mydl-portal .mydl-p-choice-label { display: block; color: var(--mydl-ink); font-size: 14px; font-weight: 600; }
+.mydl-portal .mydl-p-choice-hint { display: block; color: var(--mydl-muted); font-size: 13px; }
+.mydl-portal .mydl-p-roles { margin: 6px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--mydl-surface); }
+.mydl-portal .mydl-p-check { display: flex; align-items: center; gap: 9px; margin: 6px 0; color: var(--mydl-text); font-size: 14.5px; cursor: pointer; }
+.mydl-portal .mydl-p-checklist { max-height: 220px; overflow: auto; }
+.mydl-portal .mydl-p-checklist-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 16px; max-height: none; }
+.mydl-portal .mydl-p-agree { margin: 4px 0 18px; padding: 12px 14px; border-radius: 8px; background: var(--mydl-surface); }
+.mydl-portal .mydl-p-agree .mydl-p-check { align-items: flex-start; margin: 0; }
+.mydl-portal .mydl-p-agree input { margin-top: 2px; }
+.mydl-portal .mydl-p-save { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 0; }
+.mydl-portal .mydl-p-side .mydl-p-save .mydl-button { flex: 1; justify-content: center; }
+.mydl-portal .mydl-p-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 14px; }
+.mydl-portal .mydl-p-row a { color: var(--mydl-accent); font-weight: 600; }
+.mydl-portal .mydl-p-sender { margin: 0 0 18px; color: var(--mydl-muted); font-size: 14px; }
+.mydl-portal .mydl-p-sender a { color: var(--mydl-accent); font-weight: 600; }
+.mydl-portal .mydl-p-subform { margin: 4px 0 16px; padding: 16px 18px 2px; border: 1px solid var(--mydl-line); border-radius: 8px; background: var(--mydl-surface); }
+.mydl-portal .mydl-p-subform[hidden] { display: none; }
+.mydl-portal .mydl-p-subform legend { padding: 0 6px; color: var(--mydl-ink); font-weight: 600; }
+
+/* File and upload area. */
+.mydl-portal .mydl-p-file { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--mydl-line); border-radius: 10px; background: var(--mydl-surface); }
+.mydl-portal .mydl-p-file > div { flex: 1; min-width: 0; }
+.mydl-portal .mydl-p-drop { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; padding: 18px; border: 2px dashed var(--mydl-field); border-radius: 10px; background: var(--mydl-panel); }
+.mydl-portal .mydl-p-drop.has-file { border-style: solid; border-color: #75E0A7; background: #F6FEF9; }
+.mydl-portal .mydl-p-drop input[type="file"] { margin-top: 6px; font-size: 14px; }
+.mydl-portal .mydl-p-versions { margin: 0; padding: 0; list-style: none; }
+.mydl-portal .mydl-p-versions li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--mydl-line-soft); font-size: 14.5px; }
+.mydl-portal .mydl-p-versions li .mydl-p-muted { display: inline; }
+.mydl-portal .mydl-p-danger { margin: 18px 0 0; }
+.mydl-portal .mydl-p-confirm { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14.5px; color: var(--mydl-ink); }
+.mydl-portal .mydl-p-confirm[hidden] { display: none; }
+
+/* Template and form lists. */
+.mydl-portal .mydl-p-tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.mydl-portal .mydl-p-tpls a { display: block; height: 100%; box-sizing: border-box; padding: 16px 18px; border: 1px solid var(--mydl-line); border-radius: var(--mydl-radius); background: var(--mydl-panel); }
+.mydl-portal .mydl-p-tpls a:hover { border-color: var(--mydl-accent); }
+.mydl-portal .mydl-p-tpls .mydl-p-muted { margin-top: 4px; line-height: 1.45; }
+
+.mydl-portal .mydl-p-paperlist { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mydl-line); border-radius: 10px; }
+.mydl-portal .mydl-p-paperlist li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--mydl-line-soft); }
+.mydl-portal .mydl-p-paperlist li:first-child { border-top: 0; }
+.mydl-portal .mydl-p-paperlist .mydl-p-strong { flex: 1; min-width: 140px; }
+
+/* Request detail. */
+.mydl-portal .mydl-p-answers { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px 20px; margin: 0; }
+.mydl-portal .mydl-p-answers dt { color: var(--mydl-muted); font-size: 14px; font-weight: 600; }
+.mydl-portal .mydl-p-answers dd { margin: 0; color: var(--mydl-ink); font-size: 15px; overflow-wrap: anywhere; }
+.mydl-portal .mydl-p-attach { margin: 0; padding: 0; list-style: none; }
+.mydl-portal .mydl-p-attach li { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.mydl-portal .mydl-p-attach a { color: var(--mydl-accent); font-weight: 600; }
+.mydl-portal .mydl-p-attach .mydl-p-muted { display: inline; }
+.mydl-portal .mydl-p-thread { margin: 0 0 16px; padding: 0; list-style: none; }
+.mydl-portal .mydl-p-thread li { padding: 12px 0; border-top: 1px solid var(--mydl-line-soft); }
+.mydl-portal .mydl-p-thread-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mydl-portal .mydl-p-thread-head .mydl-p-strong, .mydl-portal .mydl-p-thread-head .mydl-p-muted { display: inline; }
+.mydl-portal .mydl-p-thread p { margin: 6px 0 0; color: var(--mydl-text); font-size: 15px; }
+
+/* ---------- Sign-in ---------- */
+.mydl-portal .mydl-p-login { display: flex; justify-content: center; padding: 40px 16px; background: var(--mydl-surface); border: 1px solid var(--mydl-line); border-radius: var(--mydl-radius); }
+.mydl-portal .mydl-p-login-card { width: 100%; max-width: 420px; padding: 32px; background: var(--mydl-panel); border: 1px solid var(--mydl-line); border-radius: 12px; box-shadow: var(--mydl-shadow); }
+.mydl-portal .mydl-p-login-org { margin: 0 0 4px; color: var(--mydl-muted); font-size: 14px; font-weight: 600; }
+.mydl-portal .mydl-p-login-title { margin: 0 0 8px; color: var(--mydl-ink); font-size: 26px; font-weight: 600; line-height: 1.2; }
+.mydl-portal .mydl-p-login-lead { margin: 0 0 20px; color: var(--mydl-muted); font-size: 15px; line-height: 1.5; }
+.mydl-portal .mydl-p-login .mydl-p-alert { margin: 0 0 16px; }
+.mydl-portal .mydl-p-login-foot { margin: 18px 0 0; color: var(--mydl-muted); font-size: 13.5px; text-align: center; }
+.mydl-portal .mydl-p-login { flex-direction: column; align-items: center; }
+.mydl-portal .mydl-p-login-back { margin: 18px 0 0; font-size: 14.5px; text-align: center; }
+.mydl-portal .mydl-p-login-back a { color: var(--mydl-text); font-weight: 600; }
+.mydl-portal .mydl-p-login-back a:hover { color: var(--mydl-accent); }
+.mydl-portal-app .mydl-p-login { padding: 24px 0 8px; background: none; border: 0; }
+.mydl-portal-app .mydl-p-login-card { max-width: 440px; padding: 36px; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 800px) {
+	.mydl-portal .mydl-p-grid { grid-template-columns: 1fr; }
+	.mydl-portal .mydl-p-side { position: static; }
+	.mydl-portal .mydl-p-answers { grid-template-columns: 1fr; gap: 2px; }
+	.mydl-portal .mydl-p-answers dd { margin-bottom: 10px; }
+}
+@media (max-width: 640px) {
+	.mydl-portal-app .mydl-a-wrap, .mydl-portal-embed .mydl-a-wrap { padding: 0 16px; }
+	.mydl-portal-app .mydl-a-tabs-in { padding: 0 6px; }
+	.mydl-portal .mydl-a-bar-in { min-height: 64px; gap: 12px; }
+	.mydl-portal .mydl-a-mark { width: 34px; height: 34px; font-size: 13px; }
+	.mydl-portal .mydl-a-mark-img { width: auto; max-width: 112px; padding: 4px 7px; }
+	.mydl-portal .mydl-a-mark-img img { height: 26px; max-width: 98px; }
+	.mydl-portal .mydl-a-name { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+	.mydl-portal .mydl-a-who { display: none; }
+	.mydl-portal a.mydl-a-signin { min-height: 36px; padding: 0 14px; font-size: 14px; }
+	.mydl-portal-app .mydl-a-main { padding: 20px 0 40px; }
+	.mydl-portal-app .mydl-p-login-card { padding: 26px 20px; }
+	.mydl-portal .mydl-p-table thead { display: none; }
+	.mydl-portal .mydl-p-table, .mydl-portal .mydl-p-table tbody, .mydl-portal .mydl-p-table tr, .mydl-portal .mydl-p-table td { display: block; width: 100%; box-sizing: border-box; }
+	.mydl-portal .mydl-p-table tr { padding: 10px 0; border-bottom: 1px solid var(--mydl-line-soft); }
+	.mydl-portal .mydl-p-table td { padding: 4px 14px; border: 0; }
+	.mydl-portal .mydl-p-right { text-align: left; }
+	.mydl-portal .mydl-p-login-card { padding: 24px 20px; }
+}
+
+/* The library inside the portal uses a lighter header, so it doesn't repeat the portal's dark bar. */
+.mydl-portal .mydl-p-body .mydl-library .mydl-head { background: var(--mydl-panel); border-bottom: 1px solid var(--mydl-line); padding-top: 22px; padding-bottom: 20px; }
+.mydl-portal .mydl-p-body .mydl-library .mydl-head-title { color: var(--mydl-ink); font-size: 22px; }
+.mydl-portal .mydl-p-body .mydl-library .mydl-head-meta { color: var(--mydl-muted); }
+.mydl-portal .mydl-p-body .mydl-library .mydl-search input[type="search"] { border-color: var(--mydl-field); background: var(--mydl-surface); }
+.mydl-style-branded.mydl-portal .mydl-p-body .mydl-library .mydl-search input[type="search"]:focus { outline-color: var(--mydl-accent); }

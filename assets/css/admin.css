@@ -1,0 +1,752 @@
+/*
+ * MyBoardroomVault admin.
+ * Everything is scoped to body.mydl-admin so other screens are untouched.
+ */
+
+@font-face {
+	font-family: "MyBoardroomVault Public Sans";
+	src: url("../fonts/public-sans-latin-400-normal.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "MyBoardroomVault Public Sans";
+	src: url("../fonts/public-sans-latin-600-normal.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "MyBoardroomVault Public Sans";
+	src: url("../fonts/public-sans-latin-700-normal.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+body.mydl-admin {
+	--mydl-navy: #0F2C4A;
+	--mydl-blue: #2563EB;
+	--mydl-blue-dark: #1D4ED8;
+	--mydl-blue-soft: #EFF5FF;
+	--mydl-ink: #102033;
+	--mydl-text: #44546A;
+	--mydl-muted: #5B6B80;
+	--mydl-line: #DCE3EB;
+	--mydl-line-soft: #EAEFF4;
+	--mydl-surface: #F5F7FA;
+	--mydl-good: #15803D;
+	--mydl-warn: #B45309;
+	--mydl-bad: #B91C1C;
+	--mydl-font: "MyBoardroomVault Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	background: var(--mydl-surface);
+}
+
+/* ---------- Header bar ---------- */
+.mydl-admin .mydl-topbar {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	margin: 0 0 0 -20px;
+	padding: 0 24px;
+	min-height: 56px;
+	background: #fff;
+	border-bottom: 1px solid var(--mydl-line);
+	font-family: var(--mydl-font);
+}
+.mydl-admin .mydl-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--mydl-navy);
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+.mydl-admin .mydl-topnav {
+	display: flex;
+	align-self: stretch;
+	gap: 4px;
+	flex: 1;
+	overflow-x: auto;
+}
+.mydl-admin .mydl-topnav a {
+	display: flex;
+	align-items: center;
+	padding: 0 12px;
+	color: var(--mydl-text);
+	font-size: 13.5px;
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 3px solid transparent;
+	margin-bottom: -1px;
+	white-space: nowrap;
+}
+.mydl-admin .mydl-topnav a:hover { color: var(--mydl-ink); }
+.mydl-admin .mydl-topnav a.is-active { color: var(--mydl-navy); border-bottom-color: var(--mydl-blue); }
+.mydl-admin .mydl-topnav a:focus { box-shadow: none; outline: 2px solid var(--mydl-blue); outline-offset: -4px; }
+.mydl-admin .mydl-topbar-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 6px;
+	background: var(--mydl-blue);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.mydl-admin .mydl-topbar-add:hover, .mydl-admin .mydl-topbar-add:focus { background: var(--mydl-blue-dark); color: #fff; }
+.mydl-admin .mydl-topbar-add:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--mydl-blue); outline: none; }
+@media (max-width: 782px) {
+	.mydl-admin .mydl-topbar { margin-left: -10px; padding: 0 12px; gap: 12px; flex-wrap: wrap; }
+
+}
+
+/* ---------- Page chrome ---------- */
+.mydl-admin .wrap { font-family: var(--mydl-font); color: var(--mydl-text); }
+.mydl-admin .wrap h1, .mydl-admin .wrap .wp-heading-inline, .mydl-admin .mydl-page-title {
+	font-family: var(--mydl-font);
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--mydl-ink);
+	letter-spacing: -0.015em;
+}
+.mydl-admin .wrap h2 { font-family: var(--mydl-font); color: var(--mydl-ink); }
+.mydl-admin .wrap .page-title-action {
+	border: 1px solid var(--mydl-line);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--mydl-navy);
+	font-weight: 600;
+	padding: 4px 12px;
+}
+.mydl-admin .wrap .page-title-action:hover { border-color: var(--mydl-blue); color: var(--mydl-blue); background: #fff; }
+.mydl-admin .button-primary {
+	background: var(--mydl-blue);
+	border-color: var(--mydl-blue);
+	border-radius: 6px;
+	font-weight: 600;
+}
+.mydl-admin .button-primary:hover, .mydl-admin .button-primary:focus { background: var(--mydl-blue-dark); border-color: var(--mydl-blue-dark); }
+.mydl-admin .button:not(.button-primary) { border-radius: 6px; }
+
+.mydl-admin .mydl-muted { color: var(--mydl-muted); }
+.mydl-admin .mydl-warn { color: var(--mydl-bad); font-weight: 600; }
+.mydl-admin .mydl-nowrap { white-space: nowrap; }
+
+/* ---------- List tables ---------- */
+.mydl-admin .wp-list-table {
+	border: 1px solid var(--mydl-line);
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: none;
+	font-family: var(--mydl-font);
+}
+.mydl-admin .wp-list-table thead th, .mydl-admin .wp-list-table thead td,
+.mydl-admin .wp-list-table tfoot th, .mydl-admin .wp-list-table tfoot td {
+	background: #FAFBFC;
+	border-color: var(--mydl-line);
+	color: var(--mydl-muted);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+.mydl-admin .wp-list-table th a { color: var(--mydl-muted); }
+.mydl-admin .wp-list-table td, .mydl-admin .wp-list-table th.check-column { padding-top: 12px; padding-bottom: 12px; }
+.mydl-admin .wp-list-table tbody tr { background: #fff; }
+.mydl-admin .wp-list-table.striped > tbody > :nth-child(odd) { background: #fff; }
+.mydl-admin .wp-list-table tbody tr td, .mydl-admin .wp-list-table tbody tr th { border-top: 1px solid var(--mydl-line-soft); }
+.mydl-admin .wp-list-table tbody tr:hover { background: #FAFCFF; }
+.mydl-admin .wp-list-table .row-title { color: var(--mydl-ink); font-weight: 600; font-size: 14px; }
+.mydl-admin .wp-list-table .row-title:hover { color: var(--mydl-blue); }
+.mydl-admin .wp-list-table .column-title .mydl-file-icon { float: left; margin: 0 10px 0 0; }
+.mydl-admin .subsubsub { font-size: 13px; }
+.mydl-admin .subsubsub a.current { color: var(--mydl-navy); font-weight: 700; }
+.mydl-admin .mydl-badge {
+	display: inline-block;
+	min-width: 2.6em;
+	text-align: center;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var(--mydl-navy);
+	color: #fff;
+}
+.mydl-admin .mydl-type-cell { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- Overview ---------- */
+.mydl-admin .mydl-overview-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 20px;
+	align-items: start;
+	margin-top: 16px;
+}
+@media (max-width: 1100px) { .mydl-admin .mydl-overview-grid { grid-template-columns: 1fr; } }
+.mydl-admin .mydl-overview-side { display: grid; gap: 20px; }
+.mydl-admin .mydl-card-panel {
+	background: #fff;
+	border: 1px solid var(--mydl-line);
+	border-radius: 12px;
+}
+.mydl-admin .mydl-card-panel.mydl-pad { padding: 18px 20px; }
+.mydl-admin .mydl-card-panel h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+.mydl-admin .mydl-panel-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 18px 20px 12px;
+}
+.mydl-admin .mydl-panel-head h2 { margin: 0; }
+.mydl-admin .mydl-card-panel a { color: var(--mydl-blue); text-decoration: none; font-weight: 600; }
+.mydl-admin .mydl-card-panel a:hover { text-decoration: underline; }
+.mydl-admin .mydl-recent { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.mydl-admin .mydl-recent th {
+	text-align: left;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--mydl-muted);
+	padding: 8px 20px;
+	border-top: 1px solid var(--mydl-line-soft);
+	border-bottom: 1px solid var(--mydl-line-soft);
+	background: #FAFBFC;
+}
+.mydl-admin .mydl-recent td { padding: 12px 20px; border-bottom: 1px solid var(--mydl-line-soft); vertical-align: middle; }
+.mydl-admin .mydl-recent tr:last-child td { border-bottom: 0; }
+.mydl-admin .mydl-recent .num { text-align: right; font-variant-numeric: tabular-nums; }
+.mydl-admin .mydl-doc-cell { display: flex; align-items: center; gap: 12px; }
+.mydl-admin .mydl-doc-cell .mydl-file-icon { flex: none; }
+.mydl-admin .mydl-card-panel a.mydl-doc-title { color: var(--mydl-ink); font-weight: 600; }
+.mydl-admin .mydl-card-panel a.mydl-doc-title:hover { color: var(--mydl-blue); }
+.mydl-admin .mydl-doc-sub { display: block; color: var(--mydl-muted); font-size: 12.5px; margin-top: 2px; }
+.mydl-admin .mydl-status {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 7px;
+	border-radius: 99px;
+	background: #FEF3C7;
+	color: #92400E;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+.mydl-admin .mydl-empty-admin { padding: 8px 20px 20px; }
+.mydl-admin .mydl-meeting-name { margin: 0 0 12px; }
+.mydl-admin .mydl-meeting-name a { display: block; font-size: 14px; color: var(--mydl-ink); }
+.mydl-admin .mydl-meeting-name span { display: block; color: var(--mydl-muted); font-size: 12.5px; margin-top: 2px; }
+.mydl-admin .mydl-slots { margin: 0; padding: 0; list-style: none; }
+.mydl-admin .mydl-slots li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0;
+	padding: 9px 0;
+	border-top: 1px solid var(--mydl-line-soft);
+	font-size: 13.5px;
+	color: var(--mydl-ink);
+}
+.mydl-admin .mydl-slots a {
+	padding: 2px 10px;
+	border: 1px solid var(--mydl-line);
+	border-radius: 99px;
+	font-size: 12px;
+}
+.mydl-admin .mydl-card-panel .mydl-slots a.mydl-slot-ok { border-color: #BBF7D0; background: #F0FDF4; color: var(--mydl-good); }
+.mydl-admin .mydl-health-mini { margin: 0 0 8px; padding: 0; list-style: none; }
+.mydl-admin .mydl-health-mini li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 0; font-size: 13.5px; color: var(--mydl-ink); }
+.mydl-admin .mydl-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--mydl-muted); }
+.mydl-admin .mydl-h-good .mydl-dot { background: var(--mydl-good); }
+.mydl-admin .mydl-h-warn .mydl-dot { background: #D97706; }
+.mydl-admin .mydl-h-info .mydl-dot { background: var(--mydl-blue); }
+
+/* ---------- Document editor ---------- */
+.mydl-admin #poststuff .postbox {
+	border: 1px solid var(--mydl-line);
+	border-radius: 12px;
+	box-shadow: none;
+	overflow: hidden;
+}
+.mydl-admin #poststuff .postbox-header { border-bottom-color: var(--mydl-line-soft); }
+.mydl-admin #poststuff .postbox .hndle {
+	font-family: var(--mydl-font);
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--mydl-ink);
+	padding: 12px 16px;
+}
+.mydl-admin #poststuff .inside { font-family: var(--mydl-font); color: var(--mydl-text); }
+.mydl-admin #titlediv #title {
+	border: 1px solid var(--mydl-line);
+	border-radius: 8px;
+	font-family: var(--mydl-font);
+	font-weight: 600;
+	color: var(--mydl-ink);
+	padding: 6px 12px;
+}
+.mydl-admin #titlediv #title:focus { border-color: var(--mydl-blue); box-shadow: 0 0 0 1px var(--mydl-blue); }
+
+.mydl-admin .mydl-filecard {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px;
+	border: 1px solid var(--mydl-line);
+	border-radius: 10px;
+	background: #FAFBFC;
+	margin: 4px 0 12px;
+}
+.mydl-admin .mydl-filecard .mydl-file-icon { flex: none; }
+.mydl-admin .mydl-filecard-text { flex: 1; min-width: 0; }
+.mydl-admin .mydl-filecard-name { display: block; font-size: 14.5px; font-weight: 600; color: var(--mydl-ink); overflow-wrap: anywhere; }
+.mydl-admin .mydl-filecard-meta { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mydl-muted); }
+.mydl-admin .mydl-filecard-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mydl-admin .mydl-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 12px;
+	border: 1px solid var(--mydl-line);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--mydl-navy);
+	font: 600 13px/1.4 var(--mydl-font);
+	text-decoration: none;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.mydl-admin .mydl-btn:hover { border-color: var(--mydl-blue); color: var(--mydl-blue); }
+.mydl-admin .mydl-btn:focus { outline: none; box-shadow: 0 0 0 2px var(--mydl-blue); }
+.mydl-admin .mydl-sharelink { margin: 0 0 14px; }
+.mydl-admin .mydl-sharelink label { display: block; font-size: 12.5px; color: var(--mydl-muted); margin-bottom: 4px; }
+.mydl-admin .mydl-sharelink input { width: 100%; border-color: var(--mydl-line); border-radius: 6px; background: #fff; }
+
+.mydl-admin .mydl-drop {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 18px;
+	border: 2px dashed #C3CEDB;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--mydl-blue);
+	transition: border-color .15s, background-color .15s;
+}
+.mydl-admin .mydl-drop > svg { flex: none; }
+.mydl-admin .mydl-drop-text { flex: 1; min-width: 0; }
+.mydl-admin .mydl-drop-title { display: block; font-size: 14px; font-weight: 600; color: var(--mydl-ink); }
+.mydl-admin .mydl-drop-hint { display: block; font-size: 12.5px; color: var(--mydl-muted); margin-top: 2px; overflow-wrap: anywhere; }
+.mydl-admin .mydl-drop.is-over { border-color: var(--mydl-blue); background: var(--mydl-blue-soft); }
+.mydl-admin .mydl-drop.has-file { border-style: solid; border-color: var(--mydl-good); background: #F0FDF4; color: var(--mydl-good); }
+.mydl-admin .mydl-drop.has-file .mydl-drop-hint { color: var(--mydl-good); font-weight: 600; }
+.mydl-admin .mydl-file-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.mydl-admin .mydl-file-input:focus + .mydl-btn,
+.mydl-admin .mydl-drop:focus-within .mydl-btn { box-shadow: 0 0 0 2px var(--mydl-blue); }
+
+.mydl-admin .mydl-field { margin: 14px 0 0; }
+.mydl-admin .mydl-field label { display: block; font-weight: 600; color: var(--mydl-ink); margin-bottom: 5px; }
+.mydl-admin .mydl-field input[type="text"], .mydl-admin .mydl-field textarea {
+	width: 100%;
+	border: 1px solid var(--mydl-line);
+	border-radius: 6px;
+	padding: 6px 10px;
+}
+.mydl-admin .mydl-field input:focus, .mydl-admin .mydl-field textarea:focus { border-color: var(--mydl-blue); box-shadow: 0 0 0 1px var(--mydl-blue); }
+
+.mydl-admin .mydl-history { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--mydl-line-soft); }
+.mydl-admin .mydl-history h3 { margin: 0 0 10px; font-size: 14px; color: var(--mydl-ink); }
+.mydl-admin .mydl-timeline { margin: 0; padding: 0; list-style: none; position: relative; }
+.mydl-admin .mydl-timeline li {
+	position: relative;
+	display: flex;
+	gap: 14px;
+	margin: 0;
+	padding: 10px 0 10px 4px;
+}
+.mydl-admin .mydl-timeline li::before {
+	content: "";
+	position: absolute;
+	left: 9px;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: var(--mydl-line);
+}
+.mydl-admin .mydl-timeline li:first-child::before { top: 18px; }
+.mydl-admin .mydl-timeline li:last-child::before { bottom: calc(100% - 18px); }
+.mydl-admin .mydl-timeline li:only-child::before { display: none; }
+.mydl-admin .mydl-timeline-dot {
+	position: relative;
+	z-index: 1;
+	flex: none;
+	width: 12px;
+	height: 12px;
+	margin-top: 3px;
+	border-radius: 50%;
+	background: #fff;
+	border: 2px solid #A8B5C4;
+}
+.mydl-admin .mydl-timeline li.is-current .mydl-timeline-dot { border-color: var(--mydl-blue); background: var(--mydl-blue); box-shadow: 0 0 0 3px var(--mydl-blue-soft); }
+.mydl-admin .mydl-timeline-text { flex: 1; min-width: 0; }
+.mydl-admin .mydl-timeline-title { display: block; font-weight: 600; color: var(--mydl-ink); text-decoration: none; overflow-wrap: anywhere; }
+.mydl-admin .mydl-timeline-title:hover { color: var(--mydl-blue); text-decoration: underline; }
+.mydl-admin .mydl-timeline-meta { display: block; font-size: 12.5px; color: var(--mydl-muted); margin-top: 1px; }
+.mydl-admin .mydl-timeline-note { display: block; font-size: 13px; color: var(--mydl-text); margin-top: 4px; font-style: italic; }
+.mydl-admin .mydl-timeline-act { flex: none; align-self: center; }
+.mydl-admin .mydl-current-tag {
+	display: inline-block;
+	padding: 1px 9px;
+	border-radius: 99px;
+	background: var(--mydl-blue-soft);
+	color: var(--mydl-blue-dark);
+	font-size: 12px;
+	font-weight: 600;
+}
+.mydl-admin .mydl-linkbtn {
+	border: 0;
+	background: none;
+	padding: 2px 0;
+	color: var(--mydl-blue);
+	font: 600 13px/1.4 var(--mydl-font);
+	cursor: pointer;
+}
+.mydl-admin .mydl-linkbtn:hover { text-decoration: underline; }
+.mydl-admin .mydl-linkbtn:focus { outline: 2px solid var(--mydl-blue); outline-offset: 2px; }
+
+/* Who can see it: choice list. */
+.mydl-admin .mydl-access { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mydl-admin .mydl-choice {
+	position: relative;
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 0 6px;
+	padding: 10px 12px;
+	border: 1px solid var(--mydl-line);
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+}
+.mydl-admin .mydl-choice:hover { border-color: #A8B5C4; }
+.mydl-admin .mydl-choice input { margin: 2px 0 0; flex: none; }
+.mydl-admin .mydl-choice:has(input:checked) { border-color: var(--mydl-blue); background: var(--mydl-blue-soft); box-shadow: inset 0 0 0 1px var(--mydl-blue); }
+.mydl-admin .mydl-choice input[type="radio"]:checked::before { background-color: var(--mydl-blue); }
+.mydl-admin .mydl-choice input[type="radio"]:focus { border-color: var(--mydl-blue); box-shadow: 0 0 0 1px var(--mydl-blue); }
+.mydl-admin .mydl-choice-label { display: block; font-weight: 600; color: var(--mydl-ink); }
+.mydl-admin .mydl-choice-hint { display: block; font-size: 12.5px; color: var(--mydl-muted); margin-top: 1px; }
+.mydl-admin .mydl-roles { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--mydl-surface); }
+.mydl-admin .mydl-roles[hidden] { display: none; }
+.mydl-admin .mydl-roles label { display: block; margin: 4px 0; }
+.mydl-admin .mydl-roles .description { margin: 8px 0 0; }
+.mydl-admin .form-field .mydl-access, .mydl-admin .form-table .mydl-access { max-width: 420px; }
+
+.mydl-admin .mydl-role-field select, .mydl-admin #mydl-settings select, .mydl-admin #mydl-settings input[type="date"] { width: 100%; max-width: 100%; border-color: var(--mydl-line); border-radius: 6px; }
+.mydl-admin .mydl-meeting-docs { margin: 0; }
+.mydl-admin .mydl-meeting-docs li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 0; border-top: 1px solid var(--mydl-line-soft); }
+.mydl-admin .mydl-meeting-docs li:first-child { border-top: 0; }
+.mydl-admin #submitdiv #publish { min-width: 96px; }
+
+/* Visibility is controlled by "Who can see it"; hide core's password/private option. */
+.post-type-mydl_document #visibility, .post-type-mydl_meeting #visibility { display: none; }
+
+/* ---------- Setup, settings, health ---------- */
+.mydl-admin .mydl-wizard, .mydl-admin .mydl-health { max-width: 880px; }
+.mydl-admin .mydl-lead { font-size: 15px; line-height: 1.55; color: var(--mydl-text); max-width: 68ch; }
+.mydl-admin .mydl-wizard h2 { margin-top: 32px; display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.mydl-admin .mydl-step {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--mydl-navy);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+}
+.mydl-admin .mydl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.mydl-admin .mydl-card {
+	position: relative;
+	display: block;
+	border: 1px solid var(--mydl-line);
+	border-radius: 10px;
+	padding: 14px 14px 14px 42px;
+	background: #fff;
+	cursor: pointer;
+}
+.mydl-admin .mydl-card:hover { border-color: #A8B5C4; }
+.mydl-admin .mydl-card input { position: absolute; left: 14px; top: 16px; margin: 0; }
+.mydl-admin .mydl-card:has(input:checked) { border-color: var(--mydl-blue); box-shadow: inset 0 0 0 1px var(--mydl-blue); background: var(--mydl-blue-soft); }
+.mydl-admin .mydl-card-title { display: block; font-weight: 600; font-size: 14px; color: var(--mydl-ink); }
+.mydl-admin .mydl-card-hint { display: block; color: var(--mydl-muted); margin-top: 3px; font-size: 13px; }
+.mydl-admin .mydl-radios label, .mydl-admin .mydl-check { display: block; margin: 8px 0; }
+.mydl-admin .mydl-next li { margin: 12px 0; }
+.mydl-admin .mydl-done .dashicons-yes-alt { color: var(--mydl-good); font-size: 24px; width: 24px; height: 24px; vertical-align: middle; }
+.mydl-admin .mydl-tip { background: var(--mydl-blue-soft); border: 1px solid #C7D8FB; border-radius: 10px; padding: 12px 16px; margin: 16px 0; color: var(--mydl-ink); }
+
+.mydl-admin .mydl-state-icon { flex: none; }
+.mydl-admin .mydl-chk-good .mydl-state-icon circle, .mydl-admin .mydl-sum-good .mydl-state-icon circle { fill: var(--mydl-good); }
+.mydl-admin .mydl-chk-warn .mydl-state-icon circle, .mydl-admin .mydl-sum-warn .mydl-state-icon circle { fill: #D97706; }
+.mydl-admin .mydl-chk-bad .mydl-state-icon circle, .mydl-admin .mydl-sum-bad .mydl-state-icon circle { fill: var(--mydl-bad); }
+
+.mydl-admin .mydl-health-summary {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	margin: 20px 0 16px;
+	padding: 22px 24px;
+	background: var(--mydl-navy);
+	border-radius: 12px;
+	color: #DCE6F2;
+}
+.mydl-admin .mydl-health-summary .mydl-state-icon { width: 40px; height: 40px; }
+.mydl-admin .mydl-health-summary .mydl-state-icon circle { stroke: rgba(255,255,255,.25); stroke-width: 0; }
+.mydl-admin .mydl-health-summary > div { flex: 1; min-width: 0; }
+.mydl-admin .mydl-health-summary h2 { margin: 0 0 4px; color: #fff; font-size: 18px; font-weight: 700; }
+.mydl-admin .mydl-health-summary p { margin: 0; font-size: 13.5px; }
+.mydl-admin .mydl-health-summary .mydl-sum-meta { margin-top: 6px; font-size: 12.5px; color: #A9BBD0; }
+.mydl-admin .mydl-health-summary form { margin: 0; }
+.mydl-admin .mydl-health-summary .mydl-btn { background: transparent; border-color: rgba(255,255,255,.45); color: #fff; }
+.mydl-admin .mydl-health-summary .mydl-btn:hover { background: #fff; border-color: #fff; color: var(--mydl-navy); }
+
+.mydl-admin .mydl-checks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid var(--mydl-line);
+	border-radius: 12px;
+}
+.mydl-admin .mydl-chk {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	margin: 0;
+	padding: 16px 20px;
+	border-top: 1px solid var(--mydl-line-soft);
+}
+.mydl-admin .mydl-chk:first-child { border-top: 0; }
+.mydl-admin .mydl-chk .mydl-state-icon { width: 22px; height: 22px; margin-top: 1px; }
+.mydl-admin .mydl-chk-body { flex: 1; min-width: 0; }
+.mydl-admin .mydl-chk-title { margin: 1px 0 0; font-size: 14px; font-weight: 600; color: var(--mydl-ink); }
+.mydl-admin .mydl-chk-detail { margin-top: 4px; font-size: 13px; color: var(--mydl-text); max-width: 72ch; }
+.mydl-admin .mydl-chk-detail p { margin: 0 0 8px; font-size: 13px; }
+.mydl-admin .mydl-chk-detail code { font-size: 12px; background: var(--mydl-surface); padding: 1px 5px; border-radius: 4px; }
+.mydl-admin .mydl-pill {
+	flex: none;
+	padding: 2px 10px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.mydl-admin .mydl-chk-good .mydl-pill { background: #F0FDF4; color: var(--mydl-good); }
+.mydl-admin .mydl-chk-warn .mydl-pill { background: #FFF7ED; color: #9A3412; }
+.mydl-admin .mydl-chk-bad .mydl-pill { background: #FEF2F2; color: var(--mydl-bad); }
+.mydl-admin .mydl-fixes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 10px; max-width: none; }
+.mydl-admin .mydl-chk-detail:has(.mydl-fixes) { max-width: none; }
+.mydl-admin .mydl-fix { padding: 14px 16px; border: 1px solid var(--mydl-line); border-radius: 10px; background: #FAFBFC; }
+.mydl-admin .mydl-fix p { margin: 0 0 8px; color: var(--mydl-muted); }
+.mydl-admin .mydl-fix .mydl-fix-title { margin-bottom: 2px; font-weight: 600; color: var(--mydl-ink); font-size: 13.5px; }
+.mydl-admin .mydl-fix-code { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; background: #fff; border: 1px solid var(--mydl-line); border-radius: 6px; }
+.mydl-admin .mydl-fix-code code { flex: 1; min-width: 0; padding: 0; background: none; overflow-wrap: anywhere; font-size: 12px; color: var(--mydl-ink); }
+.mydl-admin .mydl-fix-code .mydl-btn { padding: 3px 10px; font-size: 12px; }
+@media (max-width: 600px) {
+	.mydl-admin .mydl-health-summary { flex-wrap: wrap; }
+	.mydl-admin .mydl-chk { flex-wrap: wrap; }
+	.mydl-admin .mydl-pill { order: -1; margin-left: auto; }
+}
+.mydl-admin .mydl-code { background: var(--mydl-surface); border: 1px solid var(--mydl-line-soft); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; word-break: break-all; }
+
+/* Settings page: present the form table as a card. */
+.mydl-admin .mydl-settings .form-table {
+	background: #fff;
+	border: 1px solid var(--mydl-line);
+	border-radius: 12px;
+	border-collapse: separate;
+	max-width: 880px;
+}
+.mydl-admin .mydl-settings .form-table th { padding: 20px 10px 20px 24px; color: var(--mydl-ink); font-weight: 600; }
+.mydl-admin .mydl-settings .form-table td { padding: 16px 24px 16px 10px; }
+.mydl-admin .mydl-settings .form-table tr + tr th, .mydl-admin .mydl-settings .form-table tr + tr td { border-top: 1px solid var(--mydl-line-soft); }
+.mydl-admin .mydl-settings h2 { font-size: 16px; margin-top: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.mydl-admin .mydl-drop { transition: none; }
+}
+
+/* Column widths on the document list. */
+.mydl-admin .wp-list-table .column-title { width: 30%; }
+.mydl-admin .wp-list-table .column-mydl_file { width: 9em; }
+.mydl-admin .wp-list-table .column-mydl_opens { width: 5em; }
+.mydl-admin .wp-list-table .column-date { width: 11em; }
+
+@media (max-width: 782px) {
+	.mydl-admin .mydl-recent th:nth-child(2), .mydl-admin .mydl-recent td:nth-child(2),
+	.mydl-admin .mydl-recent th:nth-child(3), .mydl-admin .mydl-recent td:nth-child(3) { display: none; }
+	.mydl-admin .mydl-recent th, .mydl-admin .mydl-recent td { padding-left: 14px; padding-right: 14px; }
+	.mydl-admin .mydl-brand, .mydl-admin .mydl-topbar-add { display: none; }
+	.mydl-admin .mydl-filecard { flex-wrap: wrap; }
+	.mydl-admin .mydl-drop { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+	/* Core moves the toolbar offset onto #wpbody here; move it above the header bar instead. */
+	.mydl-admin #wpcontent { padding-top: 46px; }
+	.mydl-admin #wpbody { padding-top: 0; }
+}
+
+/* ---------- Meeting paperwork ---------- */
+.mydl-admin .mydl-paper-intro { margin: 4px 0 12px; color: var(--mydl-text); }
+.mydl-admin .mydl-paper { margin: 0 0 12px; padding: 0; list-style: none; border: 1px solid var(--mydl-line); border-radius: 10px; }
+.mydl-admin .mydl-paper-row { display: flex; align-items: center; gap: 14px; margin: 0; padding: 12px 14px; border-top: 1px solid var(--mydl-line-soft); }
+.mydl-admin .mydl-paper-row:first-child { border-top: 0; }
+.mydl-admin .mydl-paper-text { flex: 1; min-width: 0; }
+.mydl-admin .mydl-paper-name { display: block; font-weight: 600; color: var(--mydl-ink); font-size: 14px; }
+.mydl-admin .mydl-paper-hint { display: block; color: var(--mydl-muted); font-size: 12.5px; margin-top: 1px; }
+.mydl-admin .mydl-paper .mydl-pill { background: var(--mydl-surface); color: var(--mydl-muted); }
+.mydl-admin .mydl-paper .mydl-pill.is-posted { background: #F0FDF4; color: var(--mydl-good); }
+.mydl-admin .mydl-paper .mydl-pill.is-draft { background: #FEF3C7; color: #92400E; }
+.mydl-admin .mydl-paper-actions { display: flex; gap: 8px; flex: none; }
+.mydl-admin .mydl-btn svg { margin-right: 6px; }
+.mydl-admin .mydl-btn.mydl-btn-primary { background: var(--mydl-blue); border-color: var(--mydl-blue); color: #fff; }
+.mydl-admin .mydl-btn.mydl-btn-primary:hover, .mydl-admin .mydl-btn.mydl-btn-primary:focus { background: var(--mydl-blue-dark); border-color: var(--mydl-blue-dark); color: #fff; }
+.mydl-admin .mydl-template-tip { margin: 0 0 10px; padding: 10px 14px; border: 1px solid #C7D8FB; border-radius: 8px; background: var(--mydl-blue-soft); color: var(--mydl-ink); }
+.mydl-admin .mydl-template-tip a { font-weight: 600; color: var(--mydl-blue); }
+@media (max-width: 782px) {
+	.mydl-admin .mydl-paper-row { flex-wrap: wrap; }
+	.mydl-admin .mydl-paper-actions { width: 100%; }
+}
+
+.mydl-admin .mydl-upload-tip { margin: 10px 0 0; padding: 10px 14px; border: 1px solid #FCD9A8; border-radius: 8px; background: #FFF8EB; color: #7C2D12; font-size: 13px; }
+.mydl-admin .mydl-upload-tip[hidden] { display: none; }
+
+/* Health: one-click fixes and the message for the host. */
+.mydl-admin .mydl-chk-detail .mydl-fix { margin-top: 12px; max-width: 72ch; }
+.mydl-admin .mydl-chk-detail .mydl-fix-main { border-color: #C7D8FB; background: var(--mydl-blue-soft); }
+.mydl-admin .mydl-chk-detail .mydl-fix p { color: var(--mydl-text); }
+.mydl-admin .mydl-chk-detail .mydl-fix form { margin: 4px 0 0; }
+.mydl-admin .mydl-chk-detail form { margin: 8px 0; }
+.mydl-admin .mydl-message { position: relative; background: #fff; border: 1px solid var(--mydl-line); border-radius: 8px; }
+.mydl-admin .mydl-message pre { margin: 0; padding: 12px 14px 52px; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 var(--mydl-font); color: var(--mydl-ink); }
+.mydl-admin .mydl-message .mydl-btn { position: absolute; left: 14px; bottom: 12px; }
+.mydl-admin .mydl-dev { margin-top: 12px; font-size: 12.5px; color: var(--mydl-muted); }
+.mydl-admin .mydl-dev summary { cursor: pointer; font-weight: 600; }
+.mydl-admin .mydl-dev code { display: inline-block; margin-top: 4px; }
+.mydl-admin .mydl-chk-small { font-size: 12.5px; color: var(--mydl-muted); }
+
+/* ---------- Header: template button ---------- */
+.mydl-admin .mydl-topbar-tpl {
+	display: inline-flex;
+	align-items: center;
+	padding: 7px 13px;
+	border: 1px solid var(--mydl-line);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--mydl-navy);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.mydl-admin .mydl-topbar-tpl:hover, .mydl-admin .mydl-topbar-tpl:focus { border-color: var(--mydl-blue); color: var(--mydl-blue); }
+.mydl-admin .mydl-topbar-tpl + .mydl-topbar-add { margin-left: -16px; }
+@media (max-width: 782px) { .mydl-admin .mydl-topbar-tpl { display: none; } }
+@media (max-width: 600px) { .mydl-admin .mydl-btn { white-space: normal; max-width: 100%; text-align: center; } }
+/* Laptop widths: keep every tab visible (Templates is also a tab, so its button can go). */
+@media (min-width: 783px) and (max-width: 1440px) {
+	.mydl-admin .mydl-topbar { gap: 18px; padding: 0 18px; }
+	.mydl-admin .mydl-topnav a { padding: 0 10px; }
+	.mydl-admin .mydl-topbar-tpl { display: none; }
+}
+@media (min-width: 783px) and (max-width: 1200px) {
+	.mydl-admin .mydl-brand > span { display: none; }
+	.mydl-admin .mydl-topbar { gap: 12px; padding: 0 14px; }
+	.mydl-admin .mydl-topnav a { padding: 0 8px; }
+}
+
+/* ---------- Templates gallery ---------- */
+.mydl-admin .mydl-templates { max-width: 1240px; }
+.mydl-admin .mydl-tpl-group { margin: 28px 0 12px; font-size: 16px; font-weight: 700; }
+.mydl-admin .mydl-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.mydl-admin .mydl-tpl-card {
+	display: grid;
+	grid-template-columns: 76px minmax(0, 1fr);
+	grid-template-rows: auto 1fr;
+	gap: 6px 16px;
+	margin: 0;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid var(--mydl-line);
+	border-radius: 12px;
+}
+.mydl-admin .mydl-tpl-card:hover { border-color: #A8B5C4; }
+.mydl-admin .mydl-tpl-thumb { grid-row: 1 / span 2; width: 76px; height: auto; filter: drop-shadow(0 1px 2px rgba(15, 44, 74, .08)); }
+.mydl-admin .mydl-tpl-name { display: block; font-size: 14.5px; font-weight: 700; color: var(--mydl-ink); }
+.mydl-admin .mydl-tpl-desc { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--mydl-muted); }
+.mydl-admin .mydl-tpl-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.mydl-admin .mydl-tpl-delete { margin: 0 0 0 auto; align-self: center; }
+.mydl-admin .mydl-tpl-delete .mydl-linkbtn { color: var(--mydl-bad); }
+.mydl-admin .mydl-tpl-upload { display: block; border-style: dashed; background: #FBFCFD; }
+.mydl-admin .mydl-tpl-upload form > .mydl-tpl-name { margin-bottom: 2px; }
+.mydl-admin .mydl-tpl-upload .mydl-field { margin-top: 10px; }
+.mydl-admin .mydl-tpl-upload .mydl-dev ul { margin: 6px 0 0; }
+.mydl-admin .mydl-tpl-upload .mydl-dev li { margin: 3px 0; }
+
+.mydl-admin .mydl-tpl-create { margin: 20px 0 8px; border-color: #C7D8FB; box-shadow: 0 0 0 3px var(--mydl-blue-soft); }
+.mydl-admin .mydl-tpl-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 20px; max-width: 980px; }
+.mydl-admin .mydl-tpl-form select, .mydl-admin .mydl-tpl-form input[type="text"] { width: 100%; max-width: 100%; min-height: 36px; border: 1px solid var(--mydl-line); border-radius: 6px; }
+.mydl-admin .mydl-field-hint { display: block; margin-top: 4px; font-size: 12.5px; color: var(--mydl-muted); }
+.mydl-admin .mydl-tpl-submit { display: flex; gap: 8px; margin: 18px 0 8px; }
+
+/* ---------- Document editor: next steps ---------- */
+.mydl-admin .mydl-steps { margin: 0 0 14px 20px; color: var(--mydl-text); }
+.mydl-admin .mydl-steps li { margin: 4px 0; padding-left: 4px; }
+.mydl-admin .mydl-steps li::marker { color: var(--mydl-blue); font-weight: 700; }
+
+/* ---------- Admin document preview ---------- */
+.mydl-modal-admin { position: fixed; inset: 0; z-index: 100100; display: flex; flex-direction: column; gap: 12px; padding: 24px 4vw; background: rgba(10, 25, 41, .86); font-family: "MyBoardroomVault Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.mydl-modal-admin[hidden] { display: none; }
+.mydl-modal-admin-bar { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 16px; font-weight: 600; }
+.mydl-modal-admin-bar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mydl-modal-admin-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: #E6EBF1; }
+.mydl-modal-admin-body iframe { width: 100%; height: 100%; border: 0; }
+.mydl-modal-admin-status { color: #0F2C4A; font-size: 15px; }
+
+/* New meeting fields on the template form. */
+.mydl-admin .mydl-new-meeting { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--mydl-line); border-radius: 10px; background: #FAFBFC; max-width: 980px; }
+.mydl-admin .mydl-new-meeting[hidden] { display: none; }
+.mydl-admin .mydl-new-meeting legend { padding: 0 6px; font-weight: 700; color: var(--mydl-ink); }
+.mydl-admin .mydl-new-meeting .mydl-field:first-child { margin-top: 0; }
+.mydl-admin .mydl-tpl-form input[type="date"], .mydl-admin .mydl-tpl-form input[type="time"] { width: 100%; min-height: 36px; border: 1px solid var(--mydl-line); border-radius: 6px; }
+
+/* Roles grid. */
+.mydl-admin .mydl-roles { max-width: 1240px; }
+.mydl-admin .mydl-grid-wrap { position: relative; overflow-x: auto; max-width: 100%; margin-top: 16px; }
+.mydl-admin .mydl-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mydl-admin .mydl-grid th, .mydl-admin .mydl-grid td { padding: 11px 8px; border-bottom: 1px solid var(--mydl-line-soft); text-align: center; vertical-align: middle; }
+.mydl-admin .mydl-grid thead th { vertical-align: bottom; background: #FAFBFC; min-width: 88px; max-width: 120px; }
+.mydl-admin .mydl-grid .mydl-grid-role { text-align: left; min-width: 150px; padding-left: 14px; position: sticky; left: 0; background: #fff; z-index: 1; }
+.mydl-admin .mydl-grid thead .mydl-grid-role { background: #FAFBFC; }
+.mydl-admin .mydl-grid-cap { display: block; font-weight: 700; color: var(--mydl-ink); }
+.mydl-admin .mydl-grid-desc { display: block; margin-top: 3px; font-weight: 400; font-size: 11px; line-height: 1.35; color: var(--mydl-muted); }
+.mydl-admin .mydl-grid-name { display: block; font-weight: 700; color: var(--mydl-ink); font-size: 13.5px; }
+.mydl-admin .mydl-grid-count { display: block; font-size: 12px; font-weight: 400; color: var(--mydl-muted); }
+.mydl-admin .mydl-grid-remove { font-size: 12px; color: var(--mydl-bad); }
+.mydl-admin .mydl-grid tbody tr:hover { background: #FAFCFF; }
+.mydl-admin .mydl-grid-check input { width: 18px; height: 18px; }
+.mydl-admin .mydl-roles-actions { display: flex; gap: 8px; }
+.mydl-admin .mydl-add-role { margin-top: 20px; max-width: 720px; }
+.mydl-admin .mydl-inline-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.mydl-admin .mydl-inline-form input[type="text"] { min-width: 260px; border: 1px solid var(--mydl-line); border-radius: 6px; }

@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "myboardroomvault/library",
+	"title": "MyBoardroomVault Document List",
+	"category": "widgets",
+	"icon": "media-document",
+	"description": "Your searchable document library and meetings, with access rules applied.",
+	"keywords": [ "documents", "library", "minutes", "meetings", "files" ],
+	"textdomain": "myboardroomvault",
+	"attributes": {
+		"align": { "type": "string", "default": "wide" },
+		"title": { "type": "string", "default": "" },
+		"view": { "type": "string", "default": "both", "enum": [ "both", "documents", "meetings" ] },
+		"layout": { "type": "string", "default": "table", "enum": [ "table", "grid" ] },
+		"category": { "type": "string", "default": "" },
+		"showSearch": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "mydl-block-editor",
+	"style": "mydl-front",
+	"viewScript": "mydl-front"
+}
